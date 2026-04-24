@@ -1,0 +1,6 @@
+{
+  "name": "Telegram Support Chat",
+  "description": "A real-time chat system synchronized with a Telegram bot for customer support and communication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

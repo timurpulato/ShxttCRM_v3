@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "chat": {
+      "title": "Chat",
+      "description": "Represents a conversation with a user.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "username": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "platform": { "type": "string", "enum": ["telegram"] },
+        "unreadCount": { "type": "number", "default": 0 },
+        "leadId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "operator": {
+      "title": "Operator",
+      "description": "A staff member who manages leads.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "activeLeads": { "type": "number" },
+        "wonLeads": { "type": "number" }
+      }
+    },
+    "lead": {
+      "title": "Lead",
+      "description": "A sales prospect.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "dob": { "type": "string" },
+        "direction": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "negotiating", "won", "lost"] },
+        "platform": { "type": "string", "enum": ["telegram", "facebook_form", "manual"] },
+        "operatorId": { "type": "string" },
+        "operatorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "chats": { "schema": "chat", "description": "Conversations list." },
+    "leads": { "schema": "lead", "description": "Sales leads." },
+    "operators": { "schema": "operator", "description": "Staff list." },
+    "bot_states": { "schema": "object", "description": "Telegram bot conversation states." }
+  }
+}
